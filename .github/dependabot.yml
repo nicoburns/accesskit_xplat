@@ -4,8 +4,6 @@ updates:
     directory: "/"
     schedule:
       interval: "daily"
-    # Only open PRs for releases outside our version ranges
-    versioning-strategy: "increase-if-necessary"
     groups:
       # The platform adapters depend on accesskit, so they need to be updated together
       accesskit:
