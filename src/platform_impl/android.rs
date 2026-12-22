@@ -5,7 +5,7 @@
 use accesskit::{ActionHandler, ActivationHandler, DeactivationHandler, Rect, TreeUpdate};
 use accesskit_android::{
     InjectingAdapter,
-    jni::{JavaVM, objects::JObject},
+    jni::{self, JavaVM, jni_sig, jni_str, objects::JObject},
 };
 use android_activity::AndroidApp;
 
@@ -20,19 +20,31 @@ impl Adapter {
         action_handler: impl 'static + ActionHandler + Send,
         _deactivation_handler: impl 'static + DeactivationHandler,
     ) -> Self {
-        let vm = unsafe { JavaVM::from_raw(android_app.vm_as_ptr() as *mut _) }.unwrap();
-        let mut env = vm.get_env().unwrap();
-        let activity = unsafe { JObject::from_raw(android_app.activity_as_ptr() as *mut _) };
-        let view = env
-            .get_field(
-                &activity,
-                "mSurfaceView",
-                "Lcom/google/androidgamesdk/GameActivity$InputEnabledSurfaceView;",
-            )
-            .unwrap()
-            .l()
+        let vm = unsafe { JavaVM::from_raw(android_app.vm_as_ptr().cast()) };
+        let adapter = vm
+            .attach_current_thread(|env| -> jni::errors::Result<_> {
+                // `AndroidApp` owns this reference, so it must not be deleted here.
+                // `JObject` doesn't delete the reference it wraps when dropped.
+                let activity =
+                    unsafe { JObject::from_raw(env, android_app.activity_as_ptr().cast()) };
+                let view = env
+                    .get_field(
+                        &activity,
+                        jni_str!(jni = accesskit_android::jni, "mSurfaceView"),
+                        jni_sig!(
+                            jni = accesskit_android::jni,
+                            "Lcom/google/androidgamesdk/GameActivity$InputEnabledSurfaceView;"
+                        ),
+                    )?
+                    .l()?;
+                Ok(InjectingAdapter::new(
+                    env,
+                    &view,
+                    activation_handler,
+                    action_handler,
+                ))
+            })
             .unwrap();
-        let adapter = InjectingAdapter::new(&mut env, &view, activation_handler, action_handler);
         Self { adapter }
     }
 
