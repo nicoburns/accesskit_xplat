@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.2.3 (2026-12-22)
+
+### Bug Fixes
+
+* Fix the build on Android with the `accesskit_android` feature enabled ([#1](https://github.com/nicoburns/accesskit_xplat/pull/1))
+
+### Dependencies
+
+* `accesskit_android` bumped from 0.9 to 0.10 ([#2](https://github.com/nicoburns/accesskit_xplat/pull/2))
+* `accesskit_ios` bumped from 0.2 to 0.3 ([#2](https://github.com/nicoburns/accesskit_xplat/pull/2))
+
+### Miscellaneous Chores
+
+* The crate now lives at [nicoburns/accesskit_xplat](https://github.com/nicoburns/accesskit_xplat)
+
+# accesskit_winit changelog
+
+The entries below are from `accesskit_winit`, which this crate was forked from.
+
 * The following workspace dependencies were updated
   * dependencies
     * accesskit_macos bumped from 0.1.4 to 0.1.5
