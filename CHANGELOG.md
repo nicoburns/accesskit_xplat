@@ -13,6 +13,7 @@
 
 ### Miscellaneous Chores
 
+* Lower the MSRV from 1.91 to 1.87 ([#6](https://github.com/nicoburns/accesskit_xplat/pull/6))
 * The crate now lives at [nicoburns/accesskit_xplat](https://github.com/nicoburns/accesskit_xplat)
 
 # accesskit_winit changelog
