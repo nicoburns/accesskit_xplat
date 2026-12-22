@@ -1,0 +1,18 @@
+version: 2
+updates:
+  - package-ecosystem: "cargo"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Only open PRs for releases outside our version ranges
+    versioning-strategy: "increase-if-necessary"
+    groups:
+      # The platform adapters depend on accesskit, so they need to be updated together
+      accesskit:
+        patterns:
+          - "accesskit*"
+
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
