@@ -2,7 +2,7 @@
 // Licensed under the Apache License, Version 2.0 (found in
 // the LICENSE-APACHE file).
 
-use accesskit::{ActionHandler, ActivationHandler, DeactivationHandler, TreeUpdate};
+use accesskit::{ActionHandler, ActivationHandler, DeactivationHandler, Rect, TreeUpdate};
 use accesskit_android::{
     InjectingAdapter,
     jni::{JavaVM, objects::JObject},
@@ -40,7 +40,7 @@ impl Adapter {
         self.adapter.update_if_active(updater);
     }
 
-    pub fn set_focus(&mut self, is_focused: bool) {}
+    pub fn set_focus(&mut self, _is_focused: bool) {}
 
-    pub fn set_window_bounds(&mut self, outer_bounds: Rect, inner_bounds: Rect) {}
+    pub fn set_window_bounds(&mut self, _outer_bounds: Rect, _inner_bounds: Rect) {}
 }
