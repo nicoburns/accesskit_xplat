@@ -18,13 +18,13 @@ env:
 
 jobs:
   msrv:
-    name: "MSRV Build [Rust 1.91]"
+    name: "MSRV Build [Rust 1.87]"
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
       - uses: dtolnay/rust-toolchain@master
         with:
-          toolchain: 1.91
+          toolchain: 1.87
       - run: cargo build
 
   fmt:
